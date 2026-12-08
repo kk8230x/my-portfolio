@@ -1,15 +1,3 @@
-  // 한국시간 시계 (YYYY-MM-DD HH:MM, 24h)
-  (function () {
-    var el = document.getElementById('clock');
-    function tick() {
-      var p = {};
-      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-      el.textContent = p.year + '-' + p.month + '-' + p.day + ' ' + p.hour + ':' + p.minute + ' KST';
-    }
-    tick(); setInterval(tick, 1000);
-  })();
-
   // 회원가입 폼 검증 + Python(FastAPI) 서버 연동
   (function () {
     var $ = function (id) { return document.getElementById(id); };

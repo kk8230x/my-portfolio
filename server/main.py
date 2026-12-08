@@ -63,3 +63,19 @@ def register(body: Register):
     hashed = bcrypt.hashpw(body.password.encode(), bcrypt.gensalt()).decode()
     sb.table(TABLE).insert({C_ID: body.user_id, C_PW: hashed, C_NAME: name}).execute()
     return {"ok": True}
+
+
+class Login(BaseModel):
+    user_id: str
+    password: str
+
+
+@app.post("/api/login")
+def login(body: Login):
+    res = sb.table(TABLE).select(f"{C_ID},{C_PW},{C_NAME}").eq(C_ID, body.user_id).limit(1).execute()
+    if not res.data:
+        raise HTTPException(401, "아이디 또는 비밀번호가 올바르지 않습니다.")
+    row = res.data[0]
+    if not bcrypt.checkpw(body.password.encode(), row[C_PW].encode()):
+        raise HTTPException(401, "아이디 또는 비밀번호가 올바르지 않습니다.")
+    return {"ok": True, "user_id": row[C_ID], "name": row[C_NAME]}

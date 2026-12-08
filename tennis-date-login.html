@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 | Tennis.Date</title>
+<link rel="icon" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/tdindex-style.css">
+<link rel="stylesheet" href="css/tdregistration-style.css">
+<link rel="stylesheet" href="css/tdlogin-style.css">
+</head>
+<body>
+
+<div id="site-header" data-active="login"></div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Welcome.<br><span class="accent">Back.</span></h1>
+    <p>아이디와 비밀번호를 입력하고 로그인하세요. 로그인 후 일정에 참여할 수 있어요.</p>
+  </div>
+
+  <div class="reg">
+    <div class="reg-side">
+      <div class="label">LOGIN</div>
+      <h2>로그인</h2>
+      <p>가입하신 아이디와 비밀번호로 로그인해주세요.</p>
+      <ol>
+        <li>아이디 입력</li>
+        <li>비밀번호 입력</li>
+        <li>로그인 버튼 클릭</li>
+      </ol>
+    </div>
+
+    <form class="form" id="loginForm" novalidate>
+      <div class="field">
+        <label for="uid">아이디</label>
+        <input type="text" id="uid" name="uid" autocomplete="username" placeholder="아이디를 입력" maxlength="12" required>
+        <p class="msg" id="m-uid"></p>
+      </div>
+
+      <div class="field">
+        <label for="pw">비밀번호</label>
+        <input type="password" id="pw" name="pw" autocomplete="current-password" placeholder="비밀번호를 입력" required>
+        <p class="msg" id="m-pw"></p>
+      </div>
+
+      <button type="submit" class="join submit">로그인</button>
+
+      <!-- 아이디/비밀번호 찾기: 추후 구현 (현재 숨김) -->
+      <div class="find" style="display:none">
+        <a href="#">아이디 찾기</a><a href="#">비밀번호 찾기</a>
+      </div>
+
+      <p class="to-login">아직 회원이 아니신가요? <a href="tennis-date-registraiton.html">회원가입</a></p>
+    </form>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="f1">Tennis.Date · 테니스 일정 관리 사이트</div>
+  <div class="f2">
+    <div><h4>Menu</h4><a href="tennis-date-index.html#calendar">일정달력</a><a href="tennis-date-index.html#calendar">일정등록</a></div>
+    <div><h4>Guide</h4><a href="tennis-date-index.html#features">주요 기능</a><a href="tennis-date-index.html#policy">운영 정책</a></div>
+    <div><h4>Member</h4><a href="tennis-date-login.html">로그인</a><a href="tennis-date-registraiton.html">회원가입</a></div>
+    <div><h4>More</h4><a href="tennis-date-index.html#policy">내정보</a><a href="tennis-date-index.html#policy">전체관리</a></div>
+  </div>
+  <div class="f3"><span>이용약관</span><span>개인정보처리방침</span><span>© 2026 Tennis.Date</span></div>
+</footer>
+
+<script src="js/tdheader-script.js"></script>
+<script src="js/tdlogin-script.js"></script>
+</body>
+</html>

@@ -6,25 +6,21 @@
 <title>Tennis.Date | 테니스 일정 관리</title>
 <link rel="icon" href="img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tdi-style.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/tdindex-style.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a href="#" class="logo"><b>Tennis<br>Date</b></a>
-    <nav class="nav">
-      <div><a href="#calendar" class="on">일정달력</a><a href="#calendar">일정등록</a></div>
-      <div><a href="#policy">회원관리</a><a href="#policy">내정보</a><a href="#policy">전체관리</a></div>
-      <div><a href="#">로그인</a><a href="tennis-date-registraiton.html">회원가입</a></div>
-    </nav>
-    <span class="clock" id="clock">--</span>
-  </div>
-</header>
+<div id="site-header" data-active="calendar"></div>
 
 <!-- 메인: 달력 -->
 <main class="wrap" id="calendar">
+  <!-- 상단 대표 이미지 영역 -->
+  <div class="hero">
+    <img src="img/tennis_my_img.jpg" alt="서울 테니스 경기장 센터코트 전경">
+  </div>
+
   <div class="intro">
     <h1>Plan. Play.<br><span class="accent">Repeat.</span></h1>
     <p>테니스 일정을 달력으로 한눈에 확인하고, 회원·게스트와 함께 선착순으로 참여하세요.</p>
@@ -43,10 +39,13 @@
     <span><i style="background:var(--accent)"></i>선택</span>
   </div>
 
+  <!-- 일정 상세 팝업 -->
+  <dialog class="modal" id="detail-modal" aria-labelledby="d-name">
+  <button type="button" class="modal-close" id="d-close" aria-label="닫기">✕</button>
   <div class="detail" id="detail">
     <div class="pic"><img id="d-pic" src="img/tennis10.jpg" alt=""></div>
     <div>
-      <div class="label" id="d-label">OPEN</div>
+      <div class="label" id="d-label">모집중</div>
       <h3 id="d-name">올림픽공원 테니스장</h3>
       <div class="meta" id="d-meta">2026-11-15 · 10:00</div>
       <div class="tags"><span class="tag">테니스장</span><span class="tag">위치</span><span class="tag">주차여부</span><span class="tag">인원수</span><span class="tag">레벨</span><span class="tag">예약자</span><span class="tag">금액</span><span class="tag">메모</span></div>
@@ -60,6 +59,7 @@
       <a href="#" class="join">참여하기</a>
     </div>
   </div>
+  </dialog>
 </main>
 
 <!-- 주요 기능 -->
@@ -124,12 +124,13 @@
   <div class="f2">
     <div><h4>Menu</h4><a href="#calendar">일정달력</a><a href="#calendar">일정등록</a></div>
     <div><h4>Guide</h4><a href="#features">주요 기능</a><a href="#policy">운영 정책</a></div>
-    <div><h4>Member</h4><a href="#">로그인</a><a href="tennis-date-registraiton.html">회원가입</a></div>
+    <div><h4>Member</h4><a href="tennis-date-login.html">로그인</a><a href="tennis-date-registraiton.html">회원가입</a></div>
     <div><h4>More</h4><a href="#policy">내정보</a><a href="#policy">전체관리</a></div>
   </div>
   <div class="f3"><span>이용약관</span><span>개인정보처리방침</span><span>© 2026 Tennis.Date</span></div>
 </footer>
 
-<script src="js/tdi-script.js"></script>
+<script src="js/tdheader-script.js"></script>
+<script src="js/tdindex-script.js"></script>
 </body>
 </html>

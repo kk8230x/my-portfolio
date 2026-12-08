@@ -1,4 +1,4 @@
-  /* 회원가입 폼 (tdi-style.css 위에 추가) */
+  /* 회원가입 폼 (tdindex-style.css 위에 추가) */
   .reg { margin-top: 28px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; border-top: 2px solid var(--rule); padding-top: 24px; }
   .reg-side .label { font-family: var(--mono); font-size: .7rem; color: var(--accent); letter-spacing: .06em; }
   .reg-side h2 { margin: 4px 0 10px; font-size: 1.6rem; letter-spacing: -.03em; font-weight: 500; }
